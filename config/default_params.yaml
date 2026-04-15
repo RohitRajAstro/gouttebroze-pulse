@@ -1,0 +1,59 @@
+# =============================================================================
+# Gouttebroze & Leibacher (1980) Pulse Simulation — Configuration
+# =============================================================================
+# All physical parameters are collected here to separate science choices
+# from code logic. Units are CGS unless otherwise noted.
+
+# --- File Paths ---
+paths:
+  source_dir: "/Users/user1/Desktop/RH/rhf1d/run_pcygni_like_Sukhorukov_paper_constant_00kms_Height_Scale"
+  height_scale_atmos: "FALC_82_updated.atmos"   # Height-scale atmosphere
+  mass_scale_atmos: "FALC_82.atmos"              # Mass-scale (for density)
+  keyword_file: "keyword.input"
+  rh_executable: "/Users/user1/Desktop/RH/rhf1d/rhf1d"
+
+# --- Fundamental Physical Constants (CGS) ---
+constants:
+  k_boltzmann: 1.38e-16       # erg K^{-1}
+  m_hydrogen: 1.67e-24        # g
+  mu_mean_molecular: 1.4      # Dimensionless; typical solar value
+  log_g_sun: 4.44             # log10(g / cm s^{-2})
+
+# --- Pulse Parameters (Gouttebroze & Leibacher 1980, § III) ---
+# Experiment (a): one half-cycle sinusoidal velocity pulse.
+# "The pulse introduced at the bottom of the atmosphere ... was one
+# half-cycle of a sinusoid in velocity, lasting 50 s and reaching a
+# maximum velocity of 0.01 km s^{-1}."
+pulse:
+  duration_s: 50.0            # Half-sine duration [s]
+  v_base_kms: 0.01            # Amplitude at bottom boundary [km/s]
+  v_saturation_kms: 14.0      # Soft-clip ceiling for amplitude growth [km/s]
+
+# --- Adiabatic Exponent (part III) ---
+# "The adiabatic exponent γ is reduced to 1.1 in the hydrogen convection
+# zone. ... We thus adopt, for the chromosphere, ... γ equal to 1.67."
+# The transition occurs at the temperature minimum (z ≈ 0 km in FALC).
+gamma:
+  photosphere: 1.1            # Partial H ionisation zone
+  chromosphere: 1.67          # Fully ionised / fully neutral
+  transition_height_km: 0.0   # Height above which γ = γ_chromosphere
+
+# --- Timing & Front-Speed Calibration ---
+# The paper's atmosphere spans ~4.6 Mm from convection zone to corona.
+# Our FALC grid is shorter. These parameters stretch travel times so that
+# the front speed and arrival times match Fig. 1a of the paper.
+calibration:
+  target_path_km: 4596.0          # Paper column depth [km]; null to disable
+  target_front_speed_kms: 10.0    # Mean front speed [km/s]; null to disable
+  align_height_km: 200.0          # Reference height for time sync
+  align_time_s: 200.0             # Desired arrival time at reference height [s]
+
+# --- Simulation Time Grid ---
+time:
+  start_s: 0
+  end_s: 600
+  step_s: 10
+
+# --- Output ---
+output:
+  dir_template: "run_t_{time}s_MgII_evolution"

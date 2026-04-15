@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+*.log
+output.log
+rhout/
+spectrum*
+*.out
+study_guide.py
+fundamentals.py
